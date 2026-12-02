@@ -11,16 +11,24 @@ export class InventoryPage {
     this.itemPrices = page.getByTestId('inventory-item-price');
   }
 
-  // "Sauce Labs Backpack" -> "add-to-cart-sauce-labs-backpack"
+  // Menambahkan produk ke keranjang
   async addToCart(productName) {
     const slug = productName.replace(/\s+/g, '-').toLowerCase();
     await this.page.getByTestId(`add-to-cart-${slug}`).click();
   }
 
+  // Menghapus produk dari keranjang
+  async removeFromCart(productName) {
+    const slug = productName.replace(/\s+/g, '-').toLowerCase();
+    await this.page.getByTestId(`remove-${slug}`).click();
+  }
+
+  // Mengurutkan produk
   async sortBy(value) {
     await this.sortSelect.selectOption(value); // az | za | lohi | hilo
   }
 
+  // Membuka keranjang
   async openCart() {
     await this.cartLink.click();
   }
